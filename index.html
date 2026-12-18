@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Memory Cards — Mobile Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- START / HOME SCREEN -->
+    <section id="home-screen" class="screen active" aria-label="Boshlang'ich ekran">
+      <div class="home-card glass-panel">
+        <div class="brand-badge" aria-hidden="true">
+          <div class="mini-card mini-card-back">?</div>
+          <div class="mini-card mini-card-front">✨</div>
+        </div>
+
+        <h1 class="game-title">MEMORY CARDS</h1>
+        <p class="game-subtitle">
+          Bir xil kartalarni toping, vaqtdan unumli foydalaning va har bir bosqichda rekordingizni yangilang!
+        </p>
+
+        <div class="best-score-banner">
+          <span class="best-label">Best Score</span>
+          <strong id="home-best-score" class="best-value">0</strong>
+        </div>
+
+        <div class="stats-grid" aria-label="O'yinchi statistikasi">
+          <div class="stat-box">
+            <span class="stat-box-label">Highest Level</span>
+            <strong id="home-highest-level" class="stat-box-value">1</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-label">Total Games</span>
+            <strong id="home-total-games" class="stat-box-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-label">Total Wins</span>
+            <strong id="home-total-wins" class="stat-box-value">0</strong>
+          </div>
+        </div>
+
+        <div class="home-actions">
+          <button id="play-btn" class="btn btn-primary btn-lg" type="button">
+            <span>Play</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </button>
+
+          <button id="sound-toggle-btn" class="btn btn-secondary" type="button" aria-pressed="true">
+            <span id="sound-icon" aria-hidden="true">🔊</span>
+            <span id="sound-label">Sound: ON</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen" aria-label="O'yin ekrani" hidden>
+      <!-- Top HUD -->
+      <header class="game-hud glass-panel">
+        <div class="hud-item">
+          <span class="hud-label">Level</span>
+          <strong id="hud-level" class="hud-value">1</strong>
+        </div>
+        <div class="hud-item hud-timer" id="hud-timer-box">
+          <span class="hud-label">Timer</span>
+          <strong id="hud-timer" class="hud-value">00:45</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Score</span>
+          <strong id="hud-score" class="hud-value">0</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Moves</span>
+          <strong id="hud-moves" class="hud-value">0</strong>
+        </div>
+      </header>
+
+      <!-- Card Grid Area -->
+      <main class="board-wrapper">
+        <div id="card-grid" class="card-grid" role="grid" aria-label="Memory cards maydoni"></div>
+      </main>
+
+      <!-- Bottom Controls -->
+      <footer class="game-controls glass-panel">
+        <button id="pause-btn" class="btn btn-control" type="button">
+          <span aria-hidden="true">⏸</span>
+          <span>Pause</span>
+        </button>
+        <button id="restart-btn" class="btn btn-control" type="button">
+          <span aria-hidden="true">↻</span>
+          <span>Restart</span>
+        </button>
+        <button id="home-btn" class="btn btn-control" type="button">
+          <span aria-hidden="true">🏠</span>
+          <span>Home</span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="pause-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+    <div class="modal-card glass-panel">
+      <div class="modal-icon" aria-hidden="true">⏸️</div>
+      <h2 id="pause-title" class="modal-title">Game Paused</h2>
+      <p class="modal-desc">O‘yin vaqtincha to‘xtatildi. Davom etishga tayyormisiz?</p>
+      <div class="modal-actions">
+        <button id="resume-btn" class="btn btn-primary" type="button">Resume</button>
+        <button id="pause-restart-btn" class="btn btn-secondary" type="button">Restart</button>
+        <button id="pause-home-btn" class="btn btn-ghost" type="button">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIN MODAL -->
+  <div id="win-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+    <div class="modal-card glass-panel">
+      <div class="modal-icon modal-icon-win" aria-hidden="true">🏆</div>
+      <h2 id="win-title" class="modal-title">Congratulations!</h2>
+      <p class="modal-desc">Barcha juftliklar muvaffaqiyatli topildi!</p>
+
+      <div class="modal-stats">
+        <div class="modal-stat-row">
+          <span>Completed Level</span>
+          <strong id="win-level">1</strong>
+        </div>
+        <div class="modal-stat-row">
+          <span>Total Score</span>
+          <strong id="win-score">0</strong>
+        </div>
+        <div class="modal-stat-row">
+          <span>Moves</span>
+          <strong id="win-moves">0</strong>
+        </div>
+        <div class="modal-stat-row">
+          <span>Time Left</span>
+          <strong id="win-time-left">00:00</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="next-level-btn" class="btn btn-primary" type="button">Next Level</button>
+        <button id="win-home-btn" class="btn btn-ghost" type="button">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="gameover-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gameover-title" hidden>
+    <div class="modal-card glass-panel">
+      <div class="modal-icon modal-icon-lose" aria-hidden="true">⌛</div>
+      <h2 id="gameover-title" class="modal-title">Game Over</h2>
+      <p class="modal-desc">Vaqt tugadi! Yana bir bor urinib ko‘ring.</p>
+
+      <div class="modal-stats">
+        <div class="modal-stat-row">
+          <span>Current Score</span>
+          <strong id="gameover-score">0</strong>
+        </div>
+        <div class="modal-stat-row">
+          <span>Matched Pairs</span>
+          <strong id="gameover-pairs">0 / 4</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="try-again-btn" class="btn btn-primary" type="button">Try Again</button>
+        <button id="gameover-home-btn" class="btn btn-ghost" type="button">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
